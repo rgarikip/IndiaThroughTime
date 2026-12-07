@@ -1,0 +1,68 @@
+name: Bug report
+description: Report a reproducible atlas, launcher, or 3D viewer problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Historical Atlas
+        - Study Lab
+        - 3D Terrain Viewer
+        - Linux setup or launcher
+        - Windows setup or launcher
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Explain what you expected and what occurred instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start ...
+        2. Select ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and version
+      placeholder: Ubuntu 24.04, Windows 11, etc.
+    validations:
+      required: true
+
+  - type: input
+    id: runtime
+    attributes:
+      label: Browser or Python version
+      placeholder: Chrome 131 or Python 3.11.9
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove secrets and personal information before posting.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I checked existing issues for a duplicate.
+          required: true
+        - label: I removed credentials and personal information from logs.
+          required: true

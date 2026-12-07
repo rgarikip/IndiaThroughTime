@@ -1,0 +1,52 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build:atlas-css
+      - run: git diff --exit-code -- historical-atlas/vendor/tailwind.min.css
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - run: ./check_linux.sh
+
+  windows-validation:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - run: npm ci
+      - run: npm run build:atlas-css
+      - run: git diff --exit-code -- historical-atlas/vendor/tailwind.min.css
+      - shell: cmd
+        run: check_windows.bat

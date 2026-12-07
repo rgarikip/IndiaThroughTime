@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation documentation
+    url: https://github.com/rgarikip/IndiaThroughTime/blob/main/docs/INSTALLATION.md
+    about: Check the Linux and Windows setup guide before opening an installation issue.

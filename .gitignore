@@ -1,0 +1,41 @@
+# Python environments and bytecode
+.venv/
+.venv-linux/
+.venv-windows/
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated application artifacts
+build/
+dist/
+elevation-3d/build/
+elevation-3d/dist/
+*.exe
+*.spec
+
+# Runtime downloads and exports
+cache/
+elevation-3d/india_elevation_cache.npy
+*.tmp
+india_3d_render.png
+india_3d_relief.stl
+
+# Local tooling
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local logs and server state
+*.log
+*.pid
+

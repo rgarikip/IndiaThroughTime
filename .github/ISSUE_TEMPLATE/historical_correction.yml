@@ -1,0 +1,48 @@
+name: Historical correction
+description: Propose a sourced correction to a claim, date, place, route, or interpretation
+title: "[History]: "
+labels: ["historical-content"]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Affected era, event, place, or record
+      placeholder: Mughal Empire — succession crisis of 1707
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current claim
+      description: Quote or summarize what the atlas currently shows.
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description: Explain the change and why it improves historical accuracy.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Include author, title, edition, year, page or section, and a stable link where possible.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence or level of debate
+      options:
+        - Widely established
+        - Supported but interpretive
+        - Actively debated
+        - Uncertain location or chronology
+    validations:
+      required: true

@@ -1,0 +1,20 @@
+{
+  "name": "indiathroughtime",
+  "private": true,
+  "license": "MIT",
+  "author": "Naga Rajesh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rgarikip/IndiaThroughTime.git"
+  },
+  "homepage": "https://github.com/rgarikip/IndiaThroughTime#readme",
+  "bugs": {
+    "url": "https://github.com/rgarikip/IndiaThroughTime/issues"
+  },
+  "scripts": {
+    "build:atlas-css": "tailwindcss -c tailwind.config.js -i historical-atlas/tailwind.css -o historical-atlas/vendor/tailwind.min.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
